@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="atelier">
+  <title>Mariba Media — Company Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Jost:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Atelier) */
+      --background: #fafaf8;
+      --surface-container-low: #ece8e1;
+      --surface-container: #e5e0d8;
+      --surface-container-high: #ddd7cd;
+
+      /* Ink */
+      --on-surface: #111111;
+      --on-surface-variant: #5b5752;
+
+      /* Rules */
+      --outline: #111111;
+      --outline-variant: #d8d3cb;
+
+      /* Accents */
+      --primary: #111111;
+      --on-primary: #fafaf8;
+      --primary-container: #ece8e1;
+      --on-primary-container: #111111;
+      --secondary: #7a5c48;
+      --tertiary: #a89c8c;
+      --error: #9a2b22;
+      --on-error: #fafaf8;
+
+      /* Data series */
+      --data-1: #111111;
+      --data-2: #7a5c48;
+      --data-3: #948a7d;
+      --data-4: #55657a;
+      --data-context: #cfc9bf;
+
+      /* Fonts */
+      --font-headline: 'Bodoni Moda', serif;
+      --font-body: 'Jost', sans-serif;
+      --font-label: 'Jost', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-ink: 1px solid var(--outline);
+      --rule-stone: 1px solid var(--outline-variant);
+      --label-tracking: 0.22em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #2d5540;
+      --warning: #8a5b1a;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.35rem);
+      --headline-size: clamp(1.875rem, 1.25rem + 2.1vw, 2.65rem);
+      --subhead-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.5rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: 0 var(--space-xl) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      text-decoration: none;
+      z-index: 10;
+    }
+    .skip-link:focus {
+      left: var(--space-md);
+    }
+
+    /* Typography primitives */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      font-optical-sizing: auto;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display em, h2 em {
+      font-style: italic;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      font-optical-sizing: auto;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      line-height: 1.4;
+    }
+
+    .kicker {
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .lede {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.375rem);
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 62ch;
+      margin: var(--space-lg) 0 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .muted {
+      color: var(--on-surface-variant);
+    }
+
+    .taupe-note {
+      color: var(--secondary);
+      font-size: 0.9375rem;
+    }
+
+    .tabular-figure {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.05;
+    }
+
+    /* Masthead */
+    .masthead {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md) var(--space-xl);
+      border-bottom: var(--rule-ink);
+    }
+
+    .wordmark-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .wordmark {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      text-decoration: none;
+    }
+    .wordmark em {
+      font-style: italic;
+      color: var(--secondary);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-link {
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: var(--space-sm) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      border-bottom-color: var(--outline);
+      color: var(--secondary);
+    }
+
+    /* Buttons */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-md) var(--space-xl);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: var(--rule-ink);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: var(--rule-ink);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Hero section */
+    .title-block {
+      padding: var(--space-2xl) 0 var(--space-xl);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+
+    .ruled-top {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      background: transparent;
+    }
+
+    .ruled-stone {
+      border-top: var(--rule-stone);
+      padding-top: var(--space-md);
+    }
+
+    .metric-value {
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 var(--space-xs);
+    }
+
+    /* Section framing */
+    .section-block {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-ink);
+    }
+
+    .section-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-bottom: var(--space-xl);
+    }
+
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .asymmetric-split-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xl) var(--space-lg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-xl) var(--space-lg);
+    }
+
+    /* Clean editorial lists */
+    .editorial-list {
+      list-style: none;
+      margin: var(--space-md) 0 0;
+      padding: 0;
+      border-top: var(--rule-stone);
+    }
+    .editorial-list li {
+      padding: var(--space-sm) 0;
+      border-bottom: var(--rule-stone);
+      color: var(--on-surface-variant);
+      font-size: 0.96875rem;
+    }
+
+    /* Architectural figure / SVG wrapper */
+    figure {
+      margin: 0;
+    }
+    .diagram-frame {
+      background: transparent;
+      padding: var(--space-md) 0;
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    figcaption {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    figcaption .label {
+      display: block;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Interactive Stone Plate (Mandate Explorer) */
+    .stone-plate {
+      background-color: var(--surface-container-low);
+      padding: var(--space-xl);
+      border-top: var(--rule-ink);
+      margin-top: var(--space-xl);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0;
+      border-bottom: var(--rule-stone);
+      padding-bottom: var(--space-md);
+    }
+
+    .filter-btn {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      background: transparent;
+      color: var(--on-surface-variant);
+      border: var(--rule-stone);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-btn:hover {
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .solution-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .solution-btn {
+      text-align: left;
+      background: var(--background);
+      border: var(--rule-stone);
+      border-top: var(--rule-ink);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .solution-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .solution-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .solution-btn[aria-selected="true"] .sol-code {
+      color: var(--surface-container-low);
+    }
+    .solution-btn[aria-selected="true"] .sol-sub {
+      color: var(--surface-container);
+    }
+    .sol-code {
+      color: var(--secondary);
+    }
+    .sol-name {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+    .sol-sub {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .dossier-panel {
+      background-color: var(--background);
+      border-top: var(--rule-ink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-xl);
+    }
+
+    .dossier-meta-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-stone);
+    }
+
+    /* Compliance Readiness Interactive Checklist */
+    .compliance-box {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--background);
+      border: var(--rule-stone);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.96875rem;
+      color: var(--on-surface);
+      text-align: left;
+      width: 100%;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background-color: var(--surface-container);
+    }
+    .check-item[aria-checked="true"] {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .check-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .check-item[aria-checked="true"] .check-status {
+      color: var(--positive);
+    }
+
+    .readiness-readout {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-ink);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .readiness-pill {
+      color: var(--secondary);
+    }
+    .readiness-pill.is-ready {
+      color: var(--positive);
+    }
+
+    /* Tables (Atelier: no vertical lines, ink rule above/below header, stone hairlines) */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-xl);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-stone);
+      vertical-align: top;
+      font-size: 0.96875rem;
+    }
+    tbody tr:hover {
+      background-color: var(--surface-container-low);
+    }
+    .monogram-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .partner-title {
+      font-family: var(--font-headline);
+      font-size: 1.1875rem;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .domain-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.12em;
+      color: var(--on-surface-variant);
+      text-transform: lowercase;
+    }
+
+    /* Portfolio cards */
+    .brand-entry {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .brand-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+    .brand-tag {
+      color: var(--secondary);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      border-top: var(--rule-ink);
+    }
+    .faq-item {
+      border-bottom: var(--rule-stone);
+    }
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: var(--space-lg) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+      line-height: 1.3;
+    }
+    .faq-trigger:hover {
+      color: var(--secondary);
+    }
+    .faq-symbol {
+      font-family: var(--font-label);
+      font-size: 1.25rem;
+      color: var(--secondary);
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .faq-trigger[aria-expanded="true"] .faq-symbol {
+      transform: rotate(45deg);
+    }
+    .faq-panel {
+      padding: 0 0 var(--space-lg);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+    .faq-panel[hidden] {
+      display: none;
+    }
+
+    /* Footer & Colophon */
+    .colophon {
+      border-top: var(--rule-ink);
+      padding-top: var(--space-2xl);
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--space-xl);
+    }
+    .disclosure-text {
+      font-size: 0.90625rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .section-intro,
+      .asymmetric-split,
+      .asymmetric-split-wide,
+      .dossier-panel,
+      .colophon {
+        grid-template-columns: 1fr;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .masthead {
+        padding: var(--space-lg) var(--space-md) var(--space-md);
+      }
+      .page-grid {
+        padding: 0 var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .hero-metrics,
+      .grid-3,
+      .dossier-meta-row {
+        grid-template-columns: 1fr;
+      }
+      .stone-plate,
+      .dossier-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="masthead">
+    <div class="wordmark-group">
+      <a href="#top" class="wordmark">MARIBA <em>·</em> MEDIA</a>
+      <span class="label kicker">Company Profile · Reg. 2024/132788/07</span>
+    </div>
+    <nav aria-label="Primary sections">
+      <ul class="nav-list">
+        <li><a href="#connect" class="label nav-link">Connect</a></li>
+        <li><a href="#compliance" class="label nav-link">Compliance</a></li>
+        <li><a href="#markets" class="label nav-link">Markets</a></li>
+        <li><a href="#services" class="label nav-link">Mandates</a></li>
+        <li><a href="#partners" class="label nav-link">Partners</a></li>
+        <li><a href="#brands" class="label nav-link">Portfolio</a></li>
+        <li><a href="#team" class="label nav-link">Leadership</a></li>
+        <li><a href="#faq" class="label nav-link">FAQ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-grid">
+
+    <!-- HERO -->
+    <section class="title-block" aria-labelledby="hero-title">
+      <p class="label kicker">Funding · Skills · Talent — Connected</p>
+      <h1 id="hero-title" class="display">We connect compliant operators to the funding, skills, and <em>talent</em> they need to grow.</h1>
+      <p class="lede">
+        Mariba Media is a South African connection layer. We link vetted, compliant operators directly with specialist funders, skilled execution teams, and operational talent. You deal directly with the specialist — we earn only when the connection works.
+      </p>
+      <div class="action-row">
+        <a href="#mandate-explorer" class="btn btn-primary">Explore Mandate Fit</a>
+        <a href="#connect" class="btn btn-secondary">See How It Works</a>
+      </div>
+
+      <div class="hero-metrics" aria-label="Key Mandate Parameters">
+        <div class="ruled-top">
+          <span class="label">PO Funding Floor</span>
+          <div class="metric-value tabular-figure">R250k+</div>
+          <p class="taupe-note">Supplier costs covered on confirmed orders</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Invoice Unlock</span>
+          <div class="metric-value tabular-figure">100%</div>
+          <p class="taupe-note">Of unpaid invoice value accessed as cash</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">IPP Project Scale</span>
+          <div class="metric-value tabular-figure">5–100 MW+</div>
+          <p class="taupe-note">Utility-scale solar and wind structures</p>
+        </div>
+        <div class="ruled-top">
+          <span class="label">Specialist Routing</span>
+          <div class="metric-value tabular-figure">24–48h</div>
+          <p class="taupe-note">To the exclusive mandate-holding partner</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: HOW WE CONNECT -->
+    <section id="connect" class="section-block reveal" aria-labelledby="connect-heading">
+      <div class="section-intro">
+        <div>
+          <p class="label kicker">01 · How We Connect</p>
+          <h2 id="connect-heading">Compliant operators in. The right specialist <em>out.</em></h2>
+        </div>
+        <div>
+          <p>
+            We do not fund, build, or hire. We connect. Every growing South African operator requires three things — capital to move, technical skills to execute, and capable people to do the work. Rather than operating a noisy marketplace or a bidding war, Mariba Media routes verified requirements straight to the specialist whose mandate covers the deal.
+          </p>
+        </div>
+      </div>
+
+      <figure class="diagram-frame">
+        <svg class="diagram-svg" viewBox="0 0 960 230" role="img" aria-label="Diagram showing how Mariba Media routes compliant operators unchanged to exclusive mandate partners" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="20" width="250" height="145" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+          <line x1="1" y1="20" x2="251" y2="20" stroke="var(--outline)" stroke-width="2"/>
+          <text x="18" y="48" font-family="Jost, sans-serif" font-size="11" letter-spacing="2.4" fill="var(--secondary)">01 · INTAKE</text>
+          <text x="18" y="78" font-family="Bodoni Moda, serif" font-size="22" fill="var(--on-surface)">Compliant Operator</text>
+          <text x="18" y="106" font-family="Jost, sans-serif" font-size="13" fill="var(--on-surface-variant)">CIPC · Tax · Licences · Bank</text>
+          <text x="18" y="128" font-family="Jost, sans-serif" font-size="13" fill="var(--on-surface-variant)">Standard project documents</text>
+          <text x="18" y="150" font-family="Jost, sans-serif" font-size="12" fill="var(--secondary)">Verified before introduction</text>
+
+          <line x1="251" y1="92" x2="345" y2="92" stroke="var(--outline)" stroke-width="1"/>
+          <polygon points="345,88 353,92 345,96" fill="var(--outline)"/>
+          <text x="302" y="80" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="1.8" fill="var(--on-surface-variant)">VETTED</text>
+
+          <rect x="355" y="20" width="250" height="145" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1"/>
+          <line x1="355" y1="20" x2="605" y2="20" stroke="var(--outline)" stroke-width="2"/>
+          <text x="372" y="48" font-family="Jost, sans-serif" font-size="11" letter-spacing="2.4" fill="var(--secondary)">02 · CONNECTION LAYER</text>
+          <text x="372" y="78" font-family="Bodoni Moda, serif" font-size="22" fill="var(--on-surface)">Mariba Media</text>
+          <text x="372" y="106" font-family="Jost, sans-serif" font-size="13" fill="var(--on-surface)">Routes dossier unchanged</text>
+          <text x="372" y="128" font-family="Jost, sans-serif" font-size="13" fill="var(--on-surface-variant)">Zero layered fees · No risk held</text>
+          <text x="372" y="150" font-family="Jost, sans-serif" font-size="12" fill="var(--secondary)">Steps out upon introduction</text>
+
+          <line x1="605" y1="92" x2="699" y2="92" stroke="var(--outline)" stroke-width="1"/>
+          <polygon points="699,88 707,92 699,96" fill="var(--outline)"/>
+          <text x="656" y="80" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="1.8" fill="var(--on-surface-variant)">24–48H</text>
+
+          <rect x="709" y="20" width="250" height="145" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+          <line x1="709" y1="20" x2="959" y2="20" stroke="var(--outline)" stroke-width="2"/>
+          <text x="726" y="48" font-family="Jost, sans-serif" font-size="11" letter-spacing="2.4" fill="var(--secondary)">03 · DIRECT MANDATE</text>
+          <text x="726" y="78" font-family="Bodoni Moda, serif" font-size="22" fill="var(--on-surface)">Regulated Specialist</text>
+          <text x="726" y="106" font-family="Jost, sans-serif" font-size="13" fill="var(--on-surface-variant)">Funder · EPC · Talent Partner</text>
+          <text x="726" y="128" font-family="Jost, sans-serif" font-size="13" fill="var(--on-surface-variant)">Direct terms &amp; due diligence</text>
+          <text x="726" y="150" font-family="Jost, sans-serif" font-size="12" fill="var(--secondary)">Success fee on closed result</text>
+
+          <path d="M 834 165 L 834 202 L 126 202 L 126 173" fill="none" stroke="var(--secondary)" stroke-width="1" stroke-dasharray="4 4"/>
+          <polygon points="122,174 126,166 130,174" fill="var(--secondary)"/>
+          <text x="480" y="194" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.6" fill="var(--secondary)">DIRECT EXECUTION, CREDIT DECISIONS &amp; DELIVERY BETWEEN OPERATOR AND SPECIALIST</text>
+        </svg>
+        <figcaption>
+          <span class="label">Figure 01 · The Mandate-Routing Architecture</span>
+          Mariba Media accepts client project information and forwards it unchanged to the regulated partner holding the exclusive mandate, carrying no credit or balance-sheet risk.
+        </figcaption>
+      </figure>
+
+      <div class="grid-3" style="margin-top: var(--space-2xl);">
+        <article class="ruled-top">
+          <p class="label kicker">Pillar 01 · R</p>
+          <h3>Funding</h3>
+          <p class="muted" style="margin-top: var(--space-sm);">
+            Cash to grow or deliver. Matched to the funder whose mandate fits your deal — not a marketplace, not a bidding war.
+          </p>
+          <ul class="editorial-list">
+            <li>Business loans &amp; lines of credit</li>
+            <li>Invoice finance &amp; PO funding</li>
+            <li>Project &amp; solar finance</li>
+            <li>IPP debt &amp; equity</li>
+          </ul>
+        </article>
+
+        <article class="ruled-top">
+          <p class="label kicker">Pillar 02 · S</p>
+          <h3>Skills</h3>
+          <p class="muted" style="margin-top: var(--space-sm);">
+            People who can execute. Design, compliance, structuring, and delivery — from specialists who have done it before.
+          </p>
+          <ul class="editorial-list">
+            <li>Solar design &amp; EPC compliance</li>
+            <li>Project management</li>
+            <li>Legal &amp; deal structuring</li>
+            <li>Technical &amp; feasibility studies</li>
+          </ul>
+        </article>
+
+        <article class="ruled-top">
+          <p class="label kicker">Pillar 03 · T</p>
+          <h3>Talent</h3>
+          <p class="muted" style="margin-top: var(--space-sm);">
+            The right people in the right seats. Operators, technicians, and finance professionals who fit the work.
+          </p>
+          <ul class="editorial-list">
+            <li>Operations &amp; site managers</li>
+            <li>Solar technicians &amp; installers</li>
+            <li>Finance &amp; admin staff</li>
+            <li>Sales &amp; business development</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 02: COMPLIANCE & PROCESS -->
+    <section id="compliance" class="section-block reveal" aria-labelledby="compliance-heading">
+      <div class="section-intro">
+        <div>
+          <p class="label kicker">02 · Compliance &amp; Process</p>
+          <h2 id="compliance-heading">If you are not compliant, you are not <em>connected.</em></h2>
+        </div>
+        <div>
+          <p>
+            Every operator is verified before any introduction is made. Pre-screening protects the funder, the specialist, and the operator’s own time — compliance is the entry ticket, not a formality at the end.
+          </p>
+        </div>
+      </div>
+
+      <div class="asymmetric-split">
+        <div class="compliance-box">
+          <p class="label kicker">Interactive Readiness Check</p>
+          <h3>Five-Point Operator Verification</h3>
+          <p class="muted" style="margin-top: var(--space-xs); font-size: 0.9375rem;">
+            Toggle each standard below to test mandate routing readiness.
+          </p>
+          <div class="check-list" role="group" aria-label="Compliance verification checklist">
+            <button type="button" class="check-item" role="checkbox" aria-checked="true" onclick="toggleCompliance(this)">
+              <span>CIPC registered entity</span>
+              <span class="check-status">Verified</span>
+            </button>
+            <button type="button" class="check-item" role="checkbox" aria-checked="true" onclick="toggleCompliance(this)">
+              <span>Tax compliant standing</span>
+              <span class="check-status">Verified</span>
+            </button>
+            <button type="button" class="check-item" role="checkbox" aria-checked="true" onclick="toggleCompliance(this)">
+              <span>Relevant sector licences</span>
+              <span class="check-status">Verified</span>
+            </button>
+            <button type="button" class="check-item" role="checkbox" aria-checked="false" onclick="toggleCompliance(this)">
+              <span>B-BBEE certification (where required)</span>
+              <span class="check-status">Pending</span>
+            </button>
+            <button type="button" class="check-item" role="checkbox" aria-checked="true" onclick="toggleCompliance(this)">
+              <span>Bank &amp; credit verified</span>
+              <span class="check-status">Verified</span>
+            </button>
+          </div>
+          <div class="readiness-readout">
+            <div>
+              <span class="label">Readiness Score</span>
+              <div id="readiness-count" class="tabular-figure" style="font-size: 1.75rem;">4 / 5</div>
+            </div>
+            <div id="readiness-status" class="label readiness-pill">1 Criterion Remaining</div>
+          </div>
+        </div>
+
+        <div>
+          <p class="label kicker">How It Works · Three Steps</p>
+          <h3 style="font-size: var(--headline-size); margin-bottom: var(--space-lg);">No guesswork. Direct routing.</h3>
+          <div style="display: grid; gap: var(--space-lg);">
+            <div class="ruled-top">
+              <span class="label kicker">Step 01</span>
+              <h4 style="font-family: var(--font-headline); font-weight: 400; font-size: var(--subhead-size); margin: var(--space-xs) 0;">You tell us the need.</h4>
+              <p class="muted">The electricity bill, unpaid invoice, purchase order, utility project, or open role. Share whatever standard operating documents you already have.</p>
+            </div>
+            <div class="ruled-top">
+              <span class="label kicker">Step 02</span>
+              <h4 style="font-family: var(--font-headline); font-weight: 400; font-size: var(--subhead-size); margin: var(--space-xs) 0;">We route by mandate.</h4>
+              <p class="muted">Your enquiry moves, unchanged, to the partner or specialist holding the exclusive mandate for that exact transaction type and scale.</p>
+            </div>
+            <div class="ruled-top">
+              <span class="label kicker">Step 03</span>
+              <h4 style="font-family: var(--font-headline); font-weight: 400; font-size: var(--subhead-size); margin: var(--space-xs) 0;">You deal direct.</h4>
+              <p class="muted">Terms, due diligence, and delivery sit strictly between you and the specialist. Mariba Media steps out; performance fees are earned only on result.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: SECTORS -->
+    <section id="markets" class="section-block reveal" aria-labelledby="markets-heading">
+      <div class="section-intro">
+        <div>
+          <p class="label kicker">03 · Who We Serve</p>
+          <h2 id="markets-heading">Built for the sectors that keep South Africa <em>running.</em></h2>
+        </div>
+        <div>
+          <p>
+            If your operations depend on reliable energy, working capital, or project scale, we connect your business to the specialist whose mandate covers your sector.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="ruled-top">
+          <span class="label kicker">Sector 01</span>
+          <h3 style="margin-top: var(--space-xs);">Agriculture</h3>
+          <p class="muted" style="margin-top: var(--space-sm);">Solar, irrigation, and working capital for farms, estates, and agri-processing operations.</p>
+        </article>
+        <article class="ruled-top">
+          <span class="label kicker">Sector 02</span>
+          <h3 style="margin-top: var(--space-xs);">Construction</h3>
+          <p class="muted" style="margin-top: var(--space-sm);">Project finance, equipment funding, and purchase order funding for contractors.</p>
+        </article>
+        <article class="ruled-top">
+          <span class="label kicker">Sector 03</span>
+          <h3 style="margin-top: var(--space-xs);">Retail &amp; E-commerce</h3>
+          <p class="muted" style="margin-top: var(--space-sm);">Working capital, invoice finance, and solar power for retail stores and warehouses.</p>
+        </article>
+        <article class="ruled-top">
+          <span class="label kicker">Sector 04</span>
+          <h3 style="margin-top: var(--space-xs);">Manufacturing</h3>
+          <p class="muted" style="margin-top: var(--space-sm);">Energy systems, purchase order funding, and revolving credit lines for producers and processors.</p>
+        </article>
+        <article class="ruled-top">
+          <span class="label kicker">Sector 05</span>
+          <h3 style="margin-top: var(--space-xs);">Commercial Property</h3>
+          <p class="muted" style="margin-top: var(--space-sm);">Capex-free solar installations and infrastructure upgrades for landlords and estates.</p>
+        </article>
+        <article class="ruled-top">
+          <span class="label kicker">Sector 06</span>
+          <h3 style="margin-top: var(--space-xs);">Mining &amp; Logistics</h3>
+          <p class="muted" style="margin-top: var(--space-sm);">Purchase order funding and heavy equipment finance for industrial operators and contractors.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 04: WHAT WE CONNECT YOU TO (INTERACTIVE EXPLORER) -->
+    <section id="services" class="section-block reveal" aria-labelledby="services-heading">
+      <div class="section-intro">
+        <div>
+          <p class="label kicker">04 · What We Connect You To</p>
+          <h2 id="services-heading">Specialist funding, direct from the <em>source.</em></h2>
+        </div>
+        <div>
+          <p>
+            Each partner holds an exclusive mandate. You deal directly with them — no middlemen and no layered costs. Select a mandate below to inspect its scope, documentation checklist, and aligned partners.
+          </p>
+        </div>
+      </div>
+
+      <div id="mandate-explorer" class="stone-plate">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-md);">
+          <div>
+            <span class="label kicker">Interactive Mandate Dossier</span>
+            <h3>Explore Funding &amp; Energy Verticals</h3>
+          </div>
+          <span class="label muted">7 Core Mandates</span>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter mandates by category">
+          <button type="button" class="filter-btn" aria-pressed="true" onclick="filterMandates('all', this)">All Mandates</button>
+          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMandates('working-capital', this)">Working Capital</button>
+          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMandates('solar', this)">Solar &amp; Energy</button>
+          <button type="button" class="filter-btn" aria-pressed="false" onclick="filterMandates('ipp', this)">Utility IPP</button>
+        </div>
+
+        <div id="solution-buttons" class="solution-selector-grid" role="tablist" aria-label="Specialist funding verticals">
+          <button type="button" class="solution-btn" role="tab" aria-selected="true" data-cat="solar" onclick="selectMandate('ci-solar', this)">
+            <span class="label sol-code">01 · Energy</span>
+            <span class="sol-name">Commercial &amp; Industrial Solar</span>
+            <span class="sol-sub">Capex-free, financing built in</span>
+          </button>
+          <button type="button" class="solution-btn" role="tab" aria-selected="false" data-cat="working-capital" onclick="selectMandate('business-loans', this)">
+            <span class="label sol-code">02 · Debt</span>
+            <span class="sol-name">Business Loans</span>
+            <span class="sol-sub">Lump-sum growth &amp; equipment</span>
+          </button>
+          <button type="button" class="solution-btn" role="tab" aria-selected="false" data-cat="working-capital" onclick="selectMandate('line-of-credit', this)">
+            <span class="label sol-code">03 · Facility</span>
+            <span class="sol-name">Line of Credit</span>
+            <span class="sol-sub">Revolving working capital</span>
+          </button>
+          <button type="button" class="solution-btn" role="tab" aria-selected="false" data-cat="working-capital" onclick="selectMandate('invoice-finance', this)">
+            <span class="label sol-code">04 · Receivables</span>
+            <span class="sol-name">Invoice Finance</span>
+            <span class="sol-sub">Up to 100% invoice value</span>
+          </button>
+          <button type="button" class="solution-btn" role="tab" aria-selected="false" data-cat="working-capital" onclick="selectMandate('po-funding', this)">
+            <span class="label sol-code">05 · Orders</span>
+            <span class="sol-name">Purchase Order Funding</span>
+            <span class="sol-sub">Supplier costs from R250,000</span>
+          </button>
+          <button type="button" class="solution-btn" role="tab" aria-selected="false" data-cat="ipp" onclick="selectMandate('ipp-funding', this)">
+            <span class="label sol-code">06 · Utility</span>
+            <span class="sol-name">IPP Project Funding</span>
+            <span class="sol-sub">5 MW–100 MW+ debt &amp; equity</span>
+          </button>
+          <button type="button" class="solution-btn" role="tab" aria-selected="false" data-cat="solar" onclick="selectMandate('agri-solar', this)">
+            <span class="label sol-code">07 · Agri</span>
+            <span class="sol-name">Agricultural Solar</span>
+            <span class="sol-sub">Farms, irrigation &amp; off-grid</span>
+          </button>
+        </div>
+
+        <div id="dossier-detail" class="dossier-panel" role="tabpanel" aria-live="polite">
+          <div>
+            <p id="dossier-code" class="label kicker">Mandate 01 · Solar &amp; Energy</p>
+            <h3 id="dossier-title" style="font-size: var(--headline-size);">Commercial &amp; Industrial Solar</h3>
+            <p id="dossier-desc" style="margin-top: var(--space-md);">
+              Cut electricity costs without tying up capital. Full site assessment, design, installation, and ongoing maintenance — with financing built directly into the structure.
+            </p>
+            <div class="dossier-meta-row">
+              <div>
+                <span class="label muted">Typical Routing</span>
+                <div id="dossier-turnaround" style="font-family: var(--font-headline); font-size: 1.25rem; margin-top: var(--space-xs);">24–48 hours</div>
+              </div>
+              <div>
+                <span class="label muted">Aligned Mandate Partners</span>
+                <div id="dossier-partners" style="font-size: 0.96875rem; margin-top: var(--space-xs); color: var(--secondary);">Jaltech · Urban Holdings Solar · Solar Connector C&amp;I</div>
+              </div>
+            </div>
+          </div>
+          <div class="ruled-top">
+            <span class="label kicker">Required Intake Documents</span>
+            <ul id="dossier-docs" class="editorial-list">
+              <li>12 months of utility bills</li>
+              <li>Generator details (if applicable)</li>
+              <li>Site address and contact details</li>
+              <li>Confirmation of CIPC &amp; tax compliance</li>
+            </ul>
+            <p class="taupe-note" style="margin-top: var(--space-md);">
+              Enquiry channel: <strong>funding.maribamedia.co.za</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: PARTNER NETWORK -->
+    <section id="partners" class="section-block reveal" aria-labelledby="partners-heading">
+      <div class="section-intro">
+        <div>
+          <p class="label kicker">05 · Our Partner Network</p>
+          <h2 id="partners-heading">Specialist partners. Exclusive mandates. Direct <em>access.</em></h2>
+        </div>
+        <div>
+          <p>
+            Funders, EPCs, investment banks, and business development engines. Your requirement is connected directly to the partner whose mandate covers it — then Mariba Media steps out of the way.
+          </p>
+        </div>
+      </div>
+
+      <figure class="diagram-frame">
+        <svg class="diagram-svg" viewBox="0 0 960 215" role="img" aria-label="Horizontal bar comparison of partner-reported cumulative deployments: Sourcefin R3bn+, Alternative Finance Group R2.3bn+, Jaltech R2bn+" xmlns="http://www.w3.org/2000/svg">
+          <line x1="250" y1="20" x2="250" y2="175" stroke="var(--outline)" stroke-width="1"/>
+          <line x1="450" y1="20" x2="450" y2="175" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="650" y1="20" x2="650" y2="175" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="850" y1="20" x2="850" y2="175" stroke="var(--outline-variant)" stroke-width="1"/>
+
+          <text x="250" y="195" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.5" fill="var(--on-surface-variant)">R0</text>
+          <text x="450" y="195" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.5" fill="var(--on-surface-variant)">R1.0BN</text>
+          <text x="650" y="195" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.5" fill="var(--on-surface-variant)">R2.0BN</text>
+          <text x="850" y="195" text-anchor="middle" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.5" fill="var(--on-surface-variant)">R3.0BN</text>
+
+          <text x="236" y="54" text-anchor="end" font-family="Bodoni Moda, serif" font-size="17" fill="var(--on-surface)">Sourcefin</text>
+          <text x="236" y="70" text-anchor="end" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.2" fill="var(--secondary)">2,000+ SMMES</text>
+          <rect x="250" y="38" width="600" height="24" fill="var(--data-1)"/>
+          <text x="862" y="55" font-family="Jost, sans-serif" font-size="13" fill="var(--on-surface)">R3.0bn+ deployed</text>
+
+          <text x="236" y="106" text-anchor="end" font-family="Bodoni Moda, serif" font-size="17" fill="var(--on-surface)">Alternative Finance Group</text>
+          <text x="236" y="122" text-anchor="end" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.2" fill="var(--secondary)">1,295+ BUSINESSES</text>
+          <rect x="250" y="90" width="460" height="24" fill="var(--data-2)"/>
+          <text x="722" y="107" font-family="Jost, sans-serif" font-size="13" fill="var(--on-surface)">R2.3bn+ funded</text>
+
+          <text x="236" y="158" text-anchor="end" font-family="Bodoni Moda, serif" font-size="17" fill="var(--on-surface)">Jaltech</text>
+          <text x="236" y="174" text-anchor="end" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.2" fill="var(--secondary)">250+ SOLAR SYSTEMS</text>
+          <rect x="250" y="142" width="400" height="24" fill="var(--data-3)"/>
+          <text x="662" y="159" font-family="Jost, sans-serif" font-size="13" fill="var(--on-surface)">R2.0bn+ Sec. 12B</text>
+        </svg>
+        <figcaption>
+          <span class="label">Figure 02 · Disclosed Partner Deployment Scale</span>
+          Cumulative funding figures reported by network partners disclosing aggregate deployment totals (Sourcefin, Alternative Finance Group, and Jaltech). Remaining partners operate specialized credit, investment banking, solar EPC, and B2B mandates.
+        </figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Code</th>
+              <th scope="col">Partner</th>
+              <th scope="col">Mandate &amp; Track Record</th>
+              <th scope="col">Key Parameter</th>
+              <th scope="col">Domain</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="monogram-cell">AAA</td>
+              <td><span class="partner-title">AAA Consortium</span></td>
+              <td>PO funding for suppliers to government and business. Credit score is not the deciding factor.</td>
+              <td>R250k – R10m</td>
+              <td class="domain-tag">aaaconsortium.co.za</td>
+            </tr>
+            <tr>
+              <td class="monogram-cell">AFG</td>
+              <td><span class="partner-title">Alternative Finance Group</span></td>
+              <td>Flexible business funding and custom deal structuring across South African enterprises.</td>
+              <td>R2.3bn+ · 1,295+ firms</td>
+              <td class="domain-tag">afg.africa</td>
+            </tr>
+            <tr>
+              <td class="monogram-cell">SF</td>
+              <td><span class="partner-title">Sourcefin</span></td>
+              <td>Purchase order, invoice, and tender funding deployed to South African SMMEs.</td>
+              <td>R3bn+ · 24–48h terms</td>
+              <td class="domain-tag">sourcefin.co.za</td>
+            </tr>
+            <tr>
+              <td class="monogram-cell">BLC</td>
+              <td><span class="partner-title">Big Link Consulting</span></td>
+              <td>Structured B2B business development delivering consistent deal flow and pipeline generation.</td>
+              <td>B2B pipeline engine</td>
+              <td class="domain-tag">biglinkconsulting.co.za</td>
+            </tr>
+            <tr>
+              <td class="monogram-cell">PF</td>
+              <td><span class="partner-title">Pollen Finance</span></td>
+              <td>Stock, equipment, contract, and cash flow funding since 2015. Human decisions, transparent agreements.</td>
+              <td>Active since 2015</td>
+              <td class="domain-tag">pollenfinance.co.za</td>
+            </tr>
+            <tr>
+              <td class="monogram-cell">NCP</td>
+              <td><span class="partner-title">Nova Capital Partners</span></td>
+              <td>Pan-African investment bank specialising in debt and equity formation and M&amp;A advisory across Africa.</td>
+              <td>Debt, equity &amp; M&amp;A</td>
+              <td class="domain-tag">novacapitalpartners.com</td>
+            </tr>
+            <tr>
+              <td class="monogram-cell">BR</td>
+              <td><span class="partner-title">Bridgement</span></td>
+              <td>Business loans, lines of credit, and invoice finance with streamlined digital assessment.</td>
+              <td>2-min apply · 24h funds</td>
+              <td class="domain-tag">bridgement.com</td>
+            </tr>
+            <tr>
+              <td class="monogram-cell">JT</td>
+              <td><span class="partner-title">Jaltech</span></td>
+              <td>Alternative investment specialists structuring Section 12B solar energy investments.</td>
+              <td>250+ systems · R2bn+</td>
+              <td class="domain-tag">jaltech.co.za</td>
+            </tr>
+            <tr>
+              <td class="monogram-cell">UHS</td>
+              <td><span class="partner-title">Urban Holdings Solar</span></td>
+              <td>Commercial, residential, and agricultural solar systems, fully funded.</td>
+              <td>Up to 70% energy savings</td>
+              <td class="domain-tag">urbanholdingssolar.co.za</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 06: PORTFOLIO & BRANDS -->
+    <section id="brands" class="section-block reveal" aria-labelledby="brands-heading">
+      <div class="section-intro">
+        <div>
+          <p class="label kicker">06 · Our Work &amp; Brands</p>
+          <h2 id="brands-heading">A portfolio across finance, energy, wellness, and <em>infrastructure.</em></h2>
+        </div>
+        <div>
+          <p>
+            Mariba Media builds, operates, and partners on platforms that deliver measurable commercial outcomes across South Africa and the United States.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="brand-entry">
+          <div class="brand-header">
+            <span class="label brand-tag">SC · Energy · Residential</span>
+          </div>
+          <h3>Solar Connector</h3>
+          <p class="muted">Bespoke residential energy-as-a-service. Design, installation, funding, and ongoing care for South African homes.</p>
+          <span class="domain-tag">solar.maribamedia.co.za</span>
+        </article>
+
+        <article class="brand-entry">
+          <div class="brand-header">
+            <span class="label brand-tag">C&amp;I · Energy · Commercial</span>
+          </div>
+          <h3>Solar Connector C&amp;I</h3>
+          <p class="muted">Bespoke capital for commercial solar. PPA structuring, asset finance, EPC compliance, and blended capital.</p>
+          <span class="domain-tag">commercial.maribamedia.co.za</span>
+        </article>
+
+        <article class="brand-entry">
+          <div class="brand-header">
+            <span class="label brand-tag">HC · Routing · U.S.</span>
+          </div>
+          <h3>HomeConnector®</h3>
+          <p class="muted">Two-way routing layer for the U.S. home services industry. Demand matched to opportunity, routed until fulfilment.</p>
+          <span class="domain-tag">homeconnector.us</span>
+        </article>
+
+        <article class="brand-entry">
+          <div class="brand-header">
+            <span class="label brand-tag">LSB · Insurance · U.S.</span>
+          </div>
+          <h3>Lone Star Benefits</h3>
+          <p class="muted">Simplified-issue final expense coverage for U.S. families. No medical exam required, coverage up to $25,000.</p>
+          <span class="domain-tag">finalexpense.lonestarbenefitstrust.com</span>
+        </article>
+
+        <article class="brand-entry">
+          <div class="brand-header">
+            <span class="label brand-tag">OWW · Wellness · U.S.</span>
+          </div>
+          <h3>Oklahoma Wellness Works</h3>
+          <p class="muted">SIMRP plans, Remedy DPC, AI billing, and scholarship funding built for Oklahoma employers.</p>
+          <span class="domain-tag">oklahomawellnessworks.org</span>
+        </article>
+
+        <article class="brand-entry">
+          <div class="brand-header">
+            <span class="label brand-tag">TSB · Benefits · U.S.</span>
+          </div>
+          <h3>The Suite Benefits</h3>
+          <p class="muted">IRC §105-compliant tax strategies for U.S. employers — converting payroll taxes into employee wellness programs.</p>
+          <span class="domain-tag">thesuitebenefits.com</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 07: LEADERSHIP & FAQ -->
+    <section id="team" class="section-block reveal" aria-labelledby="team-heading">
+      <div class="section-intro">
+        <div>
+          <p class="label kicker">07 · People Behind the Connections</p>
+          <h2 id="team-heading">Built on trust, track record, and direct <em>access.</em></h2>
+        </div>
+        <div>
+          <p>
+            Mariba Media is led by operators who know what it takes to fund, build, and scale enterprises in South Africa. Our network is personal; our relationships are direct.
+          </p>
+        </div>
+      </div>
+
+      <div class="asymmetric-split" style="margin-bottom: var(--space-2xl);">
+        <article class="ruled-top">
+          <span class="label kicker">TM · Founder &amp; Connection Architect</span>
+          <h3 style="font-size: var(--headline-size); margin: var(--space-xs) 0 var(--space-md);">Tebogo Victor Mariba</h3>
+          <p>
+            Tebogo founded Mariba Media to close the gap between compliant operators who need capital, skills, or talent and the specialists who can deliver. He maintains every partner relationship personally — ensuring each enquiry reaches the specialist holding the exact mandate for it.
+          </p>
+          <p class="taupe-note" style="margin-top: var(--space-md);">
+            Public channels: LinkedIn (tebogo-mariba-466960330) · YouTube (@TV-Mariba) · Facebook
+          </p>
+        </article>
+
+        <article class="ruled-top">
+          <span class="label kicker">MM · Specialist Partners &amp; Advisors</span>
+          <h3 style="font-size: var(--headline-size); margin: var(--space-xs) 0 var(--space-md);">Mariba Media Network</h3>
+          <p>
+            Behind every connection sits a curated network of specialist partners — regulated funders, solar EPCs, legal advisors, compliance officers, and executive talent partners. Each holds an exclusive mandate in their discipline and remains solely responsible for their own licensing, underwriting, and due diligence.
+          </p>
+          <p class="taupe-note" style="margin-top: var(--space-md);">
+            Partnership enquiries: WhatsApp +27 76 647 3499
+          </p>
+        </article>
+      </div>
+
+      <div id="faq" class="asymmetric-split-wide" style="padding-top: var(--space-xl); border-top: var(--rule-stone);">
+        <div>
+          <p class="label kicker">Common Questions</p>
+          <h2>What you need to <em>know.</em></h2>
+          <p class="muted" style="margin-top: var(--space-md);">
+            Operational mechanics, fee transparency, compliance standards, and risk boundaries.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>Who are the specialist partners?</span>
+              <span class="faq-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              Specialist funders, installers, lenders, and talent partners — each holding an exclusive mandate in their field. Your enquiry is routed directly to the partner with the exact mandate for your need.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>What do you mean by "compliant operators"?</span>
+              <span class="faq-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              Businesses that are CIPC registered, tax compliant, properly licensed where required, and able to verify their bank and credit standing. Compliance is checked before any connection is made — it protects everyone in the chain.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>How long does it take to be connected?</span>
+              <span class="faq-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              For most core services, your enquiry reaches the mandate-holding specialist within 24–48 hours of a complete submission. Utility-scale IPP project funding takes weeks, not days.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>How are your fees structured?</span>
+              <span class="faq-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              Success fees are performance-based, tied to completed transactions or agreed milestones, and disclosed upfront. No result, no success fee.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>Who carries the risk?</span>
+              <span class="faq-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              The regulated partner — not Mariba Media. All screening, due diligence, and credit decisions are performed by the specialist who engages with you. Mariba does not assess, hide, or absorb risk.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>Do I deal with Mariba or the partner?</span>
+              <span class="faq-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              You deal directly with the partner from the first introduction. Mariba makes the connection and then steps out of the way.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>What do I need to get started?</span>
+              <span class="faq-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              Tell us what you need. For solar: 12 months of utility bills, generator details (if applicable), and site address. For finance: basic business info, funding amount, and purpose. For IPP projects: executive summary, site location, PPA structure, and EIA status.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>Do you guarantee funding?</span>
+              <span class="faq-symbol" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              No. All funding terms, credit decisions, and due diligence are the exclusive responsibility of the regulated partner that engages with you. We connect you to the right specialist; the specialist decides.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / COLOPHON & REGULATORY DISCLOSURE -->
+    <footer class="colophon reveal">
+      <div>
+        <div class="wordmark">MARIBA <em>·</em> MEDIA</div>
+        <p class="label kicker" style="margin-top: var(--space-sm);">Reg. 2024/132788/07 · South Africa</p>
+        <p class="muted" style="margin-top: var(--space-md); font-size: 0.9375rem;">
+          Direct Intake Portal: <strong>funding.maribamedia.co.za</strong><br>
+          Web: <strong>maribamedia.co.za</strong><br>
+          WhatsApp Desk: <strong>+27 76 647 3499</strong>
+        </p>
+      </div>
+
+      <div>
+        <p class="label kicker">Regulatory Disclaimer &amp; FAIS Compliance</p>
+        <p class="disclosure-text">
+          <strong>Mariba Media (Reg: 2024/132788/07)</strong> connects South African businesses to a network of specialist partners. Mariba Media does not hold, process, or transact any funds. It does not provide financial advice, intermediary services, or any other regulated financial service as defined in the Financial Advisory and Intermediary Services Act (FAIS Act, 37 of 2002). All financial services are rendered solely by the regulated partners within the network.
+        </p>
+        <p class="disclosure-text">
+          Mariba Media’s function is to accept client project information and connect that information unchanged to the relevant partner with the exclusive mandate. All funding terms, credit decisions, and due diligence are the exclusive responsibility of the partner that engages with the client. No funding outcome is guaranteed.
+        </p>
+        <p class="taupe-note" style="margin-top: var(--space-md);">
+          Source: Mariba Media corporate profile materials (updated 2026).
+        </p>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    const MANDATES = {
+      'ci-solar': {
+        code: `Mandate 01 · Solar & Energy`,
+        title: `Commercial & Industrial Solar`,
+        desc: `Cut electricity costs without tying up capital. Full site assessment, engineering design, installation, and ongoing maintenance — with financing built directly into the structure.`,
+        turnaround: `24–48 hours`,
+        partners: `Jaltech · Urban Holdings Solar · Solar Connector C&I`,
+        docs: [
+          `12 months of utility bills`,
+          `Generator details (if applicable)`,
+          `Site address and primary contact info`,
+          `Confirmation of CIPC & tax compliance`
+        ]
+      },
+      'business-loans': {
+        code: `Mandate 02 · Working Capital`,
+        title: `Business Loans`,
+        desc: `Lump-sum funding structured for business growth, equipment acquisition, or working capital expansion through fast online assessment.`,
+        turnaround: `24–48 hours (Bridgement: 24h)`,
+        partners: `Alternative Finance Group · Bridgement · Pollen Finance`,
+        docs: [
+          `Basic business registration & CIPC details`,
+          `Requested funding amount and commercial purpose`,
+          `Bank & credit verification records`,
+          `Tax compliance standing`
+        ]
+      },
+      'line-of-credit': {
+        code: `Mandate 03 · Working Capital`,
+        title: `Line of Credit`,
+        desc: `Revolving working capital facility. Draw funds strictly when required, repay, and re-use — structured with no facility fees.`,
+        turnaround: `24–48 hours`,
+        partners: `Bridgement · Alternative Finance Group · Pollen Finance`,
+        docs: [
+          `Basic business info and trading history`,
+          `Facility size required and operating purpose`,
+          `Bank statements for verification`,
+          `CIPC and tax compliance confirmation`
+        ]
+      },
+      'invoice-finance': {
+        code: `Mandate 04 · Receivables`,
+        title: `Invoice Finance`,
+        desc: `Turn unpaid B2B invoices into immediate operating cash. Access up to 100% of verified invoice value without waiting on debtor terms.`,
+        turnaround: `24–48 hours term sheets`,
+        partners: `Sourcefin · Bridgement · Pollen Finance`,
+        docs: [
+          `Unpaid invoices and debtor schedule`,
+          `Basic business info, amount, and purpose`,
+          `Bank & credit verification`,
+          `Tax compliance & CIPC registration`
+        ]
+      },
+      'po-funding': {
+        code: `Mandate 05 · Confirmed Orders`,
+        title: `Purchase Order Funding`,
+        desc: `Fulfil confirmed government or corporate orders without straining internal cash flow. Supplier costs covered from R250,000 (up to R10m via mandate partners).`,
+        turnaround: `24–48 hours`,
+        partners: `AAA Consortium · Sourcefin · Pollen Finance`,
+        docs: [
+          `Confirmed purchase order or tender award`,
+          `Supplier pro-forma quote & cost breakdown`,
+          `Basic business info and delivery timeline`,
+          `CIPC, tax, and licence verification`
+        ]
+      },
+      'ipp-funding': {
+        code: `Mandate 06 · Utility Scale`,
+        title: `IPP Project Funding`,
+        desc: `Utility-scale solar and wind developments ranging from 5 MW to 100 MW+, structured across debt, equity, or blended capital.`,
+        turnaround: `Weeks (institutional structuring)`,
+        partners: `Nova Capital Partners · Jaltech`,
+        docs: [
+          `Project executive summary`,
+          `Site location and land rights overview`,
+          `PPA structure and off-taker profile`,
+          `Environmental Impact Assessment (EIA) status`
+        ]
+      },
+      'agri-solar': {
+        code: `Mandate 07 · Agricultural Energy`,
+        title: `Agricultural Solar`,
+        desc: `Holistic solar installations engineered for farms, irrigation systems, and agri-processing facilities seeking stable off-grid power.`,
+        turnaround: `24–48 hours`,
+        partners: `Urban Holdings Solar · Jaltech`,
+        docs: [
+          `12 months of utility bills`,
+          `Generator & irrigation load details (if applicable)`,
+          `Farm / site address and contact info`,
+          `CIPC & tax compliance verification`
+        ]
+      }
+    };
+
+    function selectMandate(key, btnEl) {
+      const data = MANDATES[key];
+      if (!data) return;
+
+      const allTabs = document.querySelectorAll('#solution-buttons .solution-btn');
+      allTabs.forEach(function (tab) {
+        tab.setAttribute('aria-selected', 'false');
+      });
+      if (btnEl) {
+        btnEl.setAttribute('aria-selected', 'true');
+      }
+
+      const codeEl = document.getElementById('dossier-code');
+      const titleEl = document.getElementById('dossier-title');
+      const descEl = document.getElementById('dossier-desc');
+      const turnaroundEl = document.getElementById('dossier-turnaround');
+      const partnersEl = document.getElementById('dossier-partners');
+      const docsEl = document.getElementById('dossier-docs');
+
+      if (codeEl) codeEl.textContent = data.code;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (turnaroundEl) turnaroundEl.textContent = data.turnaround;
+      if (partnersEl) partnersEl.textContent = data.partners;
+
+      if (docsEl) {
+        docsEl.innerHTML = '';
+        data.docs.forEach(function (docText) {
+          const li = document.createElement('li');
+          li.textContent = docText;
+          docsEl.appendChild(li);
+        });
+      }
+    }
+
+    function filterMandates(category, filterBtn) {
+      const filterBtns = document.querySelectorAll('.filter-bar .filter-btn');
+      filterBtns.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', 'false');
+      });
+      if (filterBtn) {
+        filterBtn.setAttribute('aria-pressed', 'true');
+      }
+
+      const tabs = document.querySelectorAll('#solution-buttons .solution-btn');
+      let firstVisible = null;
+      let activeStillVisible = false;
+
+      tabs.forEach(function (tab) {
+        const matches = category === 'all' || tab.dataset.cat === category;
+        tab.style.display = matches ? 'flex' : 'none';
+        if (matches && !firstVisible) {
+          firstVisible = tab;
+        }
+        if (matches && tab.getAttribute('aria-selected') === 'true') {
+          activeStillVisible = true;
+        }
+      });
+
+      if (!activeStillVisible && firstVisible) {
+        firstVisible.click();
+      }
+    }
+
+    function toggleCompliance(btn) {
+      if (!btn) return;
+      const isChecked = btn.getAttribute('aria-checked') === 'true';
+      const next = !isChecked;
+      btn.setAttribute('aria-checked', next ? 'true' : 'false');
+      const statusSpan = btn.querySelector('.check-status');
+      if (statusSpan) {
+        statusSpan.textContent = next ? 'Verified' : 'Pending';
+      }
+
+      const allChecks = document.querySelectorAll('.check-item');
+      let verifiedCount = 0;
+      allChecks.forEach(function (item) {
+        if (item.getAttribute('aria-checked') === 'true') {
+          verifiedCount += 1;
+        }
+      });
+
+      const countEl = document.getElementById('readiness-count');
+      const statusEl = document.getElementById('readiness-status');
+      if (countEl) {
+        countEl.textContent = `${verifiedCount} / ${allChecks.length}`;
+      }
+      if (statusEl) {
+        if (verifiedCount === allChecks.length) {
+          statusEl.textContent = `Mandate-Ready for Routing`;
+          statusEl.classList.add('is-ready');
+        } else {
+          const remaining = allChecks.length - verifiedCount;
+          statusEl.textContent = `${remaining} ${remaining === 1 ? 'Criterion' : 'Criteria'} Remaining`;
+          statusEl.classList.remove('is-ready');
+        }
+      }
+    }
+
+    function toggleFaq(trigger) {
+      if (!trigger) return;
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      const panel = trigger.nextElementSibling;
+      trigger.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (panel) {
+        panel.hidden = expanded;
+      }
+    }
+
+    (function initScrollReveals() {
+      const revealEls = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      revealEls.forEach(function (el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>
